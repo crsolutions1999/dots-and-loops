@@ -8,6 +8,9 @@ on:
 jobs:
   apk:
     runs-on: ubuntu-latest
+    env:
+      # Same repository variable as the website; if unset, mobile/src/api.js uses its own default
+      EXPO_PUBLIC_SERVER: ${{ vars.SERVER_URL }}
     defaults:
       run:
         working-directory: mobile
