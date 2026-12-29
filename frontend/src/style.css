@@ -1,0 +1,40 @@
+/* Look: a game scribbled on squared paper, in blue and red pen */
+:root { --paper: #fbfdff; --rule: #d6e4f3; --ink: #1d2a4d; --blue: #2453c9; --red: #c93636; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); font: 16px/1.5 system-ui, sans-serif; background:
+  linear-gradient(var(--rule) 1px, transparent 1px) 0 0 / 24px 24px,
+  linear-gradient(90deg, var(--rule) 1px, var(--paper) 1px) 0 0 / 24px 24px; }
+main { max-width: 26rem; margin: 0 auto; padding: 1.5rem 1rem; }
+h1, h2, .board button, b.x, b.o { font-family: Kalam, cursive; }
+label { display: block; margin-bottom: .75rem; }
+input { display: block; width: 100%; padding: .5rem; font: inherit; border: 2px solid var(--ink); border-radius: 4px; }
+button { padding: .5rem 1rem; font: inherit; cursor: pointer; color: #fff; background: var(--ink); border: 2px solid var(--ink); border-radius: 4px; }
+button.plain, .item { color: var(--ink); background: var(--paper); }
+button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.row { display: flex; gap: .5rem; align-items: center; }
+.between { justify-content: space-between; }
+.error { color: var(--red); min-height: 1.5rem; }
+ul { list-style: none; padding: 0; }
+.item { display: flex; justify-content: space-between; width: 100%; margin-bottom: .4rem; }
+.item.on { border-color: var(--blue); }
+.board { display: grid; grid-template-columns: repeat(9, 9px 1fr) 9px; grid-template-rows: repeat(9, 9px 1fr) 9px; aspect-ratio: 1; margin-top: 1rem; }
+.board .dot { background: var(--ink); border-radius: 50%; }
+.board b { display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+.board button.line { padding: 0; min-width: 0; min-height: 0; border: 0; border-radius: 3px; background: #dbe3f3; }
+.board button.line:enabled:hover { background: #8fa8e0; }
+.board button.line { position: relative; }
+.board .ink { position: absolute; inset: 0; border-radius: 3px; }
+.board .x .ink { background: #c9342b; }
+.board .o .ink { background: #2453c9; }
+.board .ink.draw { animation: draw-across linear both; }
+.board .ink.across { transform-origin: left; }
+.board .ink.down { transform-origin: top; }
+.board .ink.draw.down { animation-name: draw-down; }
+.board .appear { animation: appear .3s both; }
+@keyframes draw-across { from { transform: scaleX(0); } }
+@keyframes draw-down { from { transform: scaleY(0); } }
+@keyframes appear { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .board .ink.draw, .board .appear { animation: none; } }
+.board button:disabled { cursor: default; opacity: 1; }
+.x { color: var(--red); }
+.o { color: var(--blue); }
