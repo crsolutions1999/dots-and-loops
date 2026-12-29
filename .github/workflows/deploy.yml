@@ -27,6 +27,9 @@ jobs:
           node-version: 22
       - name: Build
         working-directory: frontend
+        env:
+          # Backend address. Override under Settings > Secrets and variables > Actions > Variables
+          VITE_SERVER: ${{ vars.SERVER_URL || 'https://54-163-158-142.sslip.io' }}
         run: |
           npm ci
           npm run build -- --base=/${{ github.event.repository.name }}/
