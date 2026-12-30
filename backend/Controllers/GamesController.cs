@@ -50,16 +50,19 @@ public class GamesController(Database db, IHubContext<GameHub> hub, ComputerPlay
     }
 
     [HttpPost("computer")]          // POST /api/games/computer : play the computer
-    public async Task<IActionResult> PlayComputer()
+    public async Task<IActionResult> PlayComputer([FromQuery] string level = "hard")
     {
         var me = await Auth.CurrentUserId(Request, db);
         if (me == null) return Unauthorized();
+
+        if (!ComputerPlayer.Levels.Contains(level))
+            return BadRequest(new { error = "Unknown level." });
 
         var bot = await db.FindUser(ComputerPlayer.Name);
         if (bot == null || !ComputerPlayer.Is(bot))
             return BadRequest(new { error = "The computer player is not set up. Run schema.sql." });
 
-        return await StartComputerGame(me.Value, bot.Id);
+        return await StartComputerGame(me.Value, bot.Id, level);
     }
 
     [HttpPost("{id:int}/accept")]   // step 2, user2 accepts
@@ -103,9 +106,9 @@ public class GamesController(Database db, IHubContext<GameHub> hub, ComputerPlay
 
     // The game starts at once and you move first.
     // The computer is stored as user1 ("o"), you as user2 ("x").
-    private async Task<IActionResult> StartComputerGame(int me, int botId)
+    private async Task<IActionResult> StartComputerGame(int me, int botId, string level = "hard")
     {
-        var gameId = await db.CreateGame(botId, me);
+        var gameId = await db.CreateGame(botId, me, level);
         await db.ChangeStatus(gameId, me, "pending", "accepted");
         await db.ChangeStatus(gameId, me, "accepted", "in_progress");
         return await TellBothPlayers(gameId);
@@ -123,7 +126,7 @@ public class GamesController(Database db, IHubContext<GameHub> hub, ComputerPlay
             var user1 = await db.FindUser(game.User1Name);
             if (user1 == null || !ComputerPlayer.Is(user1)) return;
 
-            var square = await computer.ChooseSquare(game.Board, game.Boxes, "o");
+            var square = await computer.ChooseSquare(game.Board, game.Boxes, "o", game.Level);
             var error = await db.PlayMove(gameId, user1.Id, square);
             if (error != null) throw new InvalidOperationException($"Computer move failed: {error}");
         }

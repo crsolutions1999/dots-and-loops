@@ -8,6 +8,7 @@ main { max-width: 26rem; margin: 0 auto; padding: 1.5rem 1rem; }
 h1, h2, .board button, b.x, b.o { font-family: Kalam, cursive; }
 label { display: block; margin-bottom: .75rem; }
 input { display: block; width: 100%; padding: .5rem; font: inherit; border: 2px solid var(--ink); border-radius: 4px; }
+select { padding: .5rem; font: inherit; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 4px; }
 button { padding: .5rem 1rem; font: inherit; cursor: pointer; color: #fff; background: var(--ink); border: 2px solid var(--ink); border-radius: 4px; }
 button.plain, .item { color: var(--ink); background: var(--paper); }
 button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }

@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 
-export const DRAW_MS = 800; // time to draw one line; make it bigger to go slower
+export const DRAW_MS = 100; // time to draw one line; make it bigger to go slower
 
 // Which lines appeared since this game was opened, and when each starts drawing.
 // Several can arrive at once (yours, then the computer's), so they take turns.

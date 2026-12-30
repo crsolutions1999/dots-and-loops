@@ -10,4 +10,5 @@ public record GameState(
     int? WinnerId,
     int? TurnUserId,      // whose turn it is
     string[] Board,      // 180 lines: "", "x" or "o"
-    string[] Boxes);     // 81 boxes: "" or the owner
+    string[] Boxes,      // 81 boxes: "" or the owner
+    string Level);       // computer strength

@@ -7,15 +7,17 @@ public class ComputerPlayer(HttpClient http, ILogger<ComputerPlayer> log)
 {
     public const string Name = "computer";
 
+    public static readonly string[] Levels = ["easy", "medium", "hard", "too_hard"];
+
     // The computer account has an empty password hash, so nobody can log in as it
     public static bool Is(User user) => user.PasswordHash == "" &&
         user.Username.Equals(Name, StringComparison.OrdinalIgnoreCase);
 
-    public async Task<int> ChooseSquare(string[] board, string[] boxes, string mark)
+    public async Task<int> ChooseSquare(string[] board, string[] boxes, string mark, string level)
     {
         try
         {
-            var response = await http.PostAsJsonAsync("move", new { board, boxes, mark });
+            var response = await http.PostAsJsonAsync("move", new { board, boxes, mark, level });
             response.EnsureSuccessStatusCode();
             var reply = await response.Content.ReadFromJsonAsync<Reply>();
             return reply!.Position;

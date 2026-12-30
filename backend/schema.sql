@@ -14,6 +14,7 @@ CREATE TABLE IF NOT EXISTS games (
     user2_id  INT NOT NULL,
     status    ENUM('pending', 'accepted', 'in_progress', 'finished') NOT NULL DEFAULT 'pending',
     winner_id INT NULL,
+    level     VARCHAR(10) NOT NULL DEFAULT 'hard',
     FOREIGN KEY (user1_id)  REFERENCES users(id),
     FOREIGN KEY (user2_id)  REFERENCES users(id),
     FOREIGN KEY (winner_id) REFERENCES users(id)
@@ -35,3 +36,6 @@ INSERT IGNORE INTO users (username, password_hash) VALUES ('computer', '');
 
 -- Upgrading from 5x5: line numbers now go up to 179.
 ALTER TABLE moves MODIFY position TINYINT UNSIGNED NOT NULL;
+
+-- Upgrading a database made before levels: run this line once.
+-- ALTER TABLE games ADD COLUMN level VARCHAR(10) NOT NULL DEFAULT 'hard';

@@ -3,11 +3,14 @@ import { HubConnectionBuilder } from "@microsoft/signalr";
 import { api, SERVER } from "./api.js";
 import Game from "./Game.jsx";
 
+const LEVELS = { easy: "Easy", medium: "Medium", hard: "Hard", too_hard: "Too hard" };
+
 export default function Lobby({ user, onLogout }) {
   const [games, setGames] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
   const [opponent, setOpponent] = useState("");
   const [error, setError] = useState("");
+  const [level, setLevel] = useState("medium");
 
   // Add a new game, or replace the old copy of it (newest first)
   function upsert(game) {
@@ -74,8 +77,11 @@ export default function Lobby({ user, onLogout }) {
         <input aria-label="Opponent’s username" placeholder="Opponent’s username" value={opponent} onChange={(e) => setOpponent(e.target.value)} />
         <button>Challenge</button>
       </form>
-      <p>
-        <button onClick={() => act("games/computer")}>Play computer</button>
+      <p className="row">
+        <select aria-label="Computer level" value={level} onChange={(e) => setLevel(e.target.value)}>
+          {Object.entries(LEVELS).map(([key, name]) => <option key={key} value={key}>{name}</option>)}
+        </select>
+        <button onClick={() => act(`games/computer?level=${level}`)}>Play computer</button>
       </p>
       <p className="error" role="alert">{error}</p>
 
@@ -87,7 +93,7 @@ export default function Lobby({ user, onLogout }) {
         {games.map((g) => (
           <li key={g.id}>
             <button className={g.id === selectedId ? "item on" : "item"} onClick={() => setSelectedId(g.id)}>
-              <span>Game {g.id} with {other(g)}</span>
+              <span>Game {g.id} with {other(g)}{other(g) === "computer" && ` (${LEVELS[g.level]})`}</span>
               <span>{g.status.replace("_", " ")}</span>
             </button>
           </li>

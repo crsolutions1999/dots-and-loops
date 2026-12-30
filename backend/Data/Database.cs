@@ -59,13 +59,13 @@ public class Database(IConfiguration config)   // config reads appsettings.json
 
     // ---------- Games ----------
     // Adds a game. The database supplies the starting status.
-    public async Task<int> CreateGame(int user1Id, int user2Id)
+    public async Task<int> CreateGame(int user1Id, int user2Id, string level = "hard")
     {
         await using var db = await Open();
         return await db.ExecuteScalarAsync<int>(
-            @"INSERT INTO games (user1_id, user2_id) VALUES (@user1Id, @user2Id);
+            @"INSERT INTO games (user1_id, user2_id, level) VALUES (@user1Id, @user2Id, @level);
               SELECT LAST_INSERT_ID();",
-            new { user1Id, user2Id });
+            new { user1Id, user2Id, level });
     }
 
     // All games where the user is either player, newest first.
@@ -119,7 +119,7 @@ public class Database(IConfiguration config)   // config reads appsettings.json
 
         return new GameState(game.Id, game.User1Id, game.User1Name, game.User2Id, game.User2Name,
                              game.Status, game.WinnerId, turnUserId, board,
-                             DotsRules.Boxes(moves.Select(m => (m.Position, m.Mark))));
+                             DotsRules.Boxes(moves.Select(m => (m.Position, m.Mark))), game.Level);
     }
 
     // Returns an error message, or null if the move was saved

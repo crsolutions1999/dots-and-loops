@@ -1,7 +1,7 @@
 # Flask microservice: receives the 180 lines, replies with the computer's line.
 from flask import Flask, jsonify, request
 
-from predict import computer_move
+from predict import LEVELS, computer_move
 
 app = Flask(__name__)
 
@@ -19,6 +19,9 @@ def move():
     if (not isinstance(board, list) or len(board) != 180
             or any(s not in ("", "x", "o") for s in board) or mark not in ("x", "o")):
         return jsonify(error="Need 180 lines and mark 'x' or 'o'."), 400
+    level = data.get("level", "hard")
+    if level not in list(LEVELS):
+        return jsonify(error="Unknown level."), 400
     if "" not in board:
         return jsonify(error="The game is already over."), 400
 
@@ -27,7 +30,7 @@ def move():
     boxes = data.get("boxes") or [""] * 81
     theirs = "x" if mark == "o" else "o"
     score = [boxes.count(theirs), boxes.count(mark)]  # [opponent, computer]
-    return jsonify(position=computer_move(drawn, score))
+    return jsonify(position=computer_move(drawn, score, level))
 
 
 if __name__ == "__main__":

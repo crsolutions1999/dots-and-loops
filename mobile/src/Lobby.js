@@ -5,11 +5,14 @@ import { Pressable, Text, TextInput, View } from "react-native";
 import { Button, s } from "./ui";
 import Game from "./Game";
 
+const LEVELS = { easy: "Easy", medium: "Medium", hard: "Hard", too_hard: "Too hard" };
+
 export default function Lobby({ user, onLogout }) {
   const [games, setGames] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
   const [opponent, setOpponent] = useState("");
   const [error, setError] = useState("");
+  const [level, setLevel] = useState("medium");
 
   // Add a new game, or replace the old copy of it (newest first)
   function upsert(game) {
@@ -71,7 +74,10 @@ export default function Lobby({ user, onLogout }) {
           placeholderTextColor="#777" value={opponent} onChangeText={setOpponent} autoCapitalize="none" autoCorrect={false} />
         <Button title="Challenge" onPress={challenge} />
       </View>
-      <Button title="Play computer" onPress={() => act("games/computer")} />
+      <View style={[s.row, { flexWrap: "wrap" }]}>
+        {Object.entries(LEVELS).map(([key, name]) => <Button key={key} title={name} plain={key !== level} onPress={() => setLevel(key)} />)}
+      </View>
+      <Button title="Play computer" onPress={() => act(`games/computer?level=${level}`)} />
       {!!error && <Text style={s.error}>{error}</Text>}
 
       {selected && <Game key={selected.id} game={selected} userId={user.userId} act={act} />}
@@ -80,7 +86,7 @@ export default function Lobby({ user, onLogout }) {
       {games.length === 0 && <Text style={s.text}>No games yet. Play the computer or challenge someone above.</Text>}
       {games.map((g) => (
         <Pressable key={g.id} style={[s.item, g.id === selectedId && s.on]} onPress={() => setSelectedId(g.id)}>
-          <Text style={s.text}>Game {g.id} with {other(g)}</Text>
+          <Text style={s.text}>Game {g.id} with {other(g)}{other(g) === "computer" && ` (${LEVELS[g.level]})`}</Text>
           <Text style={s.text}>{g.status.replace("_", " ")}</Text>
         </Pressable>
       ))}

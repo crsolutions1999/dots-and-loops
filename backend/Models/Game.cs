@@ -10,5 +10,6 @@ public class Game
     public string User1Name { get; set; } = "";
     public string User2Name { get; set; } = "";
     public string Status { get; set; } = "";  // pending, accepted, in_progress, finished
+    public string Level { get; set; } = "hard"; // computer strength
     public int? WinnerId { get; set; }        // empty while playing, or for a draw
 }
