@@ -32,10 +32,13 @@ ul { list-style: none; padding: 0; }
 .board .ink.down { transform-origin: top; }
 .board .ink.draw.down { animation-name: draw-down; }
 .board .appear { animation: appear .3s both; }
+/* Highlighter glow on the other player's newest lines: blinks 3 times, then stays */
+.board button.line.latest { z-index: 1; box-shadow: 0 0 0 3px #ffd83d, 0 0 8px 3px #ffd83d; animation: glow .7s ease-in-out 3 both; }
+@keyframes glow { from { box-shadow: 0 0 0 0 transparent, 0 0 0 0 transparent; } 50% { box-shadow: 0 0 0 5px #ffd83d, 0 0 16px 8px #ffd83d; } }
 @keyframes draw-across { from { transform: scaleX(0); } }
 @keyframes draw-down { from { transform: scaleY(0); } }
 @keyframes appear { from { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .board .ink.draw, .board .appear { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .board .ink.draw, .board .appear, .board button.line.latest { animation: none; } }
 .board button:disabled { cursor: default; opacity: 1; }
 .x { color: var(--red); }
 .o { color: var(--blue); }
