@@ -1,8 +1,8 @@
 import Constants from "expo-constants";
 
-// The phone can't use "localhost" (that's the phone itself),
-// so this is your Mac's address on the Wi-Fi. Change it if the IP changes.
-export const SERVER = "http://192.168.29.127:5217";
+// The backend on AWS. To test against your Mac, set EXPO_PUBLIC_SERVER to
+// http://<your Mac's Wi-Fi IP>:5217 before starting Expo.
+export const SERVER = process.env.EXPO_PUBLIC_SERVER || "https://54.234.174.38.sslip.io";
 
 export async function api(path, { token, body, method = body ? "POST" : "GET" } = {}) {
   const headers = {};
