@@ -1,7 +1,6 @@
-
-
 // Backend address
-export const SERVER = "";
+// Set by the deploy workflow. Empty on your Mac, where Vite forwards to the backend.
+export const SERVER = import.meta.env.VITE_SERVER || "";
 
 // One helper for every call to the backend
 export async function api(path, { token, body, method = body ? "POST" : "GET" } = {}) {
