@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Animated, Easing, Pressable, Text, useWindowDimensions, View } from "react-native";
 import { Button, s } from "./ui";
-import { boxDelay, DRAW_MS, useDrawDelays } from "./useDrawDelays";
+import { boxDelay, DRAW_MS, useDrawDelays, useLatestLines } from "./useDrawDelays";
 
 // Goes from 0 to 1 once. With no delay (an old line or box) it starts at 1.
 function useProgress(delay, duration) {
@@ -20,6 +20,21 @@ function Ink({ down, delay, style }) {
   return <Animated.View style={[s.ink, style, down ? { width: "100%", height: length } : { height: "100%", width: length }]} />;
 }
 
+// Yellow highlighter border on a line: blinks 3 times, then stays
+function Glow({ delay }) {
+  const [opacity] = useState(() => new Animated.Value(0));
+  useEffect(() => {
+    const fade = (toValue) => Animated.timing(opacity, { toValue, duration: 350, useNativeDriver: false });
+    const blinks = Animated.sequence([
+      Animated.delay(delay),
+      fade(1), fade(0), fade(1), fade(0), fade(1),
+    ]);
+    blinks.start();
+    return () => blinks.stop();
+  }, []);
+  return <Animated.View pointerEvents="none" style={[s.glow, { opacity }]} />;
+}
+
 function Mark({ delay, style, children }) {
   const opacity = useProgress(delay, 300);
   return <Animated.Text style={[style, { opacity }]}>{children}</Animated.Text>;
@@ -29,6 +44,7 @@ export default function Game({ game, userId, act }) {
   const isUser2 = userId === game.user2Id; // only user2 can accept and start
   const myTurn = game.turnUserId === userId;
   const delays = useDrawDelays(game.board);
+  const latest = useLatestLines(game.board, isUser2 ? "x" : "o");
 
   // Square board that follows the screen (40 = the screen's left and right padding)
   const { width, height } = useWindowDimensions();
@@ -75,6 +91,7 @@ export default function Game({ game, userId, act }) {
                 style={[size, s.line]}
                 onPress={() => act(`games/${game.id}/moves`, { position: i })}>
                 {!!mark && <Ink down={y % 2 === 1} delay={delays[i]} style={mark === "x" ? s.lineX : s.lineO} />}
+                {latest.has(i) && <Glow delay={(delays[i] ?? 0) + DRAW_MS} />}
               </Pressable>;
             })}
           </View>
