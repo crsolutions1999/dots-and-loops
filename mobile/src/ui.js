@@ -31,7 +31,7 @@ export const s = StyleSheet.create({
   center: { alignItems: "center", justifyContent: "center" },
   line: { backgroundColor: "#dbe3f3", borderRadius: 3 },
   ink: { position: "absolute", top: 0, left: 0, borderRadius: 3 },
-  glow: { position: "absolute", top: -4, bottom: -4, left: -4, right: -4, borderRadius: 6, backgroundColor: "#ffd83d" },
+  glow: { position: "absolute", top: 0, bottom: 0, left: 0, right: 0, borderRadius: 3, borderWidth: 3, borderColor: "#ffd83d" },
   lineX: { backgroundColor: "#c9342b" }, lineO: { backgroundColor: "#2453c9" },
   mark: { fontWeight: "700" },
   x: { color: "#c93636" },
