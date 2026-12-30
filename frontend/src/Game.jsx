@@ -1,9 +1,10 @@
-import { boxDelay, DRAW_MS, useDrawDelays } from "./useDrawDelays.js";
+import { boxDelay, DRAW_MS, useDrawDelays, useLatestLines } from "./useDrawDelays.js";
 
 export default function Game({ game, userId, act }) {
   const delays = useDrawDelays(game.board);
   const isUser2 = userId === game.user2Id; // only user2 can accept and start
   const myTurn = game.turnUserId === userId;
+  const latest = useLatestLines(game.board, isUser2 ? "x" : "o");
 
   function message() {
     if (game.status === "pending") return isUser2 ? "You have been challenged." : `Waiting for ${game.user2Name} to accept.`;
@@ -40,7 +41,8 @@ export default function Game({ game, userId, act }) {
           const i = y % 2 ? 90 + ((y - 1) / 2) * 10 + x / 2 : (y / 2) * 9 + (x - 1) / 2;
           const mark = game.board[i];
           return (
-            <button key={n} className={mark ? `line ${mark}` : "line"} aria-label={`Line ${i + 1}: ${mark || "empty"}`}
+            <button key={n} className={mark ? `line ${mark}${latest.has(i) ? " latest" : ""}` : "line"}
+              style={latest.has(i) ? { animationDelay: `${(delays[i] ?? 0) + DRAW_MS}ms` } : undefined} aria-label={`Line ${i + 1}: ${mark || "empty"}`}
               disabled={!myTurn || mark !== ""} onClick={() => act(`games/${game.id}/moves`, { position: i })}>
               {mark && (
                 <span className={`ink ${y % 2 ? "down" : "across"}${i in delays ? " draw" : ""}`}
