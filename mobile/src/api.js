@@ -2,7 +2,7 @@ import Constants from "expo-constants";
 
 // The backend on AWS. To test against your Mac, set EXPO_PUBLIC_SERVER to
 // http://<your Mac's Wi-Fi IP>:5217 before starting Expo.
-export const SERVER = process.env.EXPO_PUBLIC_SERVER || "https://54.234.174.38.sslip.io";
+export const SERVER = process.env.EXPO_PUBLIC_SERVER || "https://3-82-130-25.sslip.io";
 
 export async function api(path, { token, body, method = body ? "POST" : "GET" } = {}) {
   const headers = {};
